@@ -23,6 +23,14 @@ function calculate(float $a, float $b, string $op, ?string &$error): ?float {
         return $a / $b;
     }
 
+    if ($op === '%') {
+        if ($b === 0) {
+            $error = 'Delenie nulou nie je povolené.';
+            return null;
+        }
+        return $a % $b;
+    }
+
     $error = 'Neznáma operácia.';
     return null;
 }
@@ -71,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <option value="-" <?= $op === '-' ? 'selected' : '' ?>>−</option>
           <option value="*" <?= $op === '*' ? 'selected' : '' ?>>×</option>
           <option value="/" <?= $op === '/' ? 'selected' : '' ?>>÷</option>
+          <option value="%" <?= $op === '%' ? 'selected' : '' ?>>mod</option>
         </select>
       </label>
 
