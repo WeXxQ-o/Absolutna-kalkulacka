@@ -16,7 +16,7 @@ function calculate(float $a, float $b, string $op, ?string &$error): ?float {
     if ($op === '*') return $a * $b;
 
     if ($op === '/') {
-        if ($b == 0) {
+        if ($b === 0) {
             $error = 'Delenie nulou nie je povolené.';
             return null;
         }
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <?php if ($result !== null): ?>
-      <div class="message">Výsledok: <?= $result ?></div>
+      <div class="message">Výsledok: <?= e((string) $result) ?></div>
     <?php endif; ?>
 
     <?php if ($error !== null): ?>
