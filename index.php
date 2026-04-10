@@ -48,6 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="utf-8">
   <title>PHP Kalkulačka</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jednoduchá PHP kalkulačka so základnými matematickými operáciami.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>=</text></svg>">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
