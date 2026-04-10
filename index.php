@@ -55,26 +55,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h2>Kalkulačka</h2>
 
     <form method="post" id="calcForm">
-      <input type="text" name="a" placeholder="Prvé číslo" value="<?= e($first) ?>" required>
+      <label>
+        <span>Prvé číslo</span>
+        <input type="number" step="any" name="a" value="<?= e($first) ?>" required>
+      </label>
 
-      <select name="operator">
-        <option value="+" <?= $op === '+' ? 'selected' : '' ?>>+</option>
-        <option value="-" <?= $op === '-' ? 'selected' : '' ?>>−</option>
-        <option value="*" <?= $op === '*' ? 'selected' : '' ?>>×</option>
-        <option value="/" <?= $op === '/' ? 'selected' : '' ?>>÷</option>
-      </select>
+      <label>
+        <span>Operácia</span>
+        <select name="operator">
+          <option value="+" <?= $op === '+' ? 'selected' : '' ?>>+</option>
+          <option value="-" <?= $op === '-' ? 'selected' : '' ?>>−</option>
+          <option value="*" <?= $op === '*' ? 'selected' : '' ?>>×</option>
+          <option value="/" <?= $op === '/' ? 'selected' : '' ?>>÷</option>
+        </select>
+      </label>
 
-      <input type="text" name="b" placeholder="Druhé číslo" value="<?= e($second) ?>" required>
+      <label>
+        <span>Druhé číslo</span>
+        <input type="number" step="any" name="b" value="<?= e($second) ?>" required>
+      </label>
+
       <button type="submit">Vypočítať</button>
       <button type="reset">Reset</button>
     </form>
 
     <?php if ($result !== null): ?>
-      <div class="message">Výsledok: <?= e((string) $result) ?></div>
+      <div class="message result" aria-live="polite">Výsledok: <?= e((string) $result) ?></div>
     <?php endif; ?>
 
     <?php if ($error !== null): ?>
-      <div class="message error"><?= e($error) ?></div>
+      <div class="message error" aria-live="assertive"><?= e($error) ?></div>
     <?php endif; ?>
   </div>
 
